@@ -44,3 +44,9 @@ format = '[+$added]($added_style)/[-$deleted]($deleted_style) '
 
 [docker_context]
 format = 'via [🐋 $context](blue bold)'
+
+[custom.php_container]
+command = "grep -h FROM php:' Dockerfile docker-compose.yml 2>/dev/null | sed 's/.*php:\\([^ -]*\\).*/\\1/' | head -n1"
+when = "test -f docker-compose.yml || test -f Dockerfile"
+format = "via [🐘 v$output]($style) "
+style = "fg:white bg:#4f5b93 bold"
